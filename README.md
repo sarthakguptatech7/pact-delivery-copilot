@@ -6,6 +6,10 @@ Pact is a delivery recovery desk for an operations manager. It joins two separat
 
 Built by **Sarthak Gupta** for **2nd Brain Labs × Geek Room Vibe-a-thon, Track 3: A Copilot Across Two Systems**.
 
+**[Watch the 3:08 narrated demo](DEMO.md)** · **[Explore verified recorded runs](https://pact-delivery-copilot.sarthakgupta496399.chatgpt.site/)**
+
+The demo uses edited captures of actual app states, fictional data and synthetic narration. The hosted viewer is read-only; the complete runnable local application is below.
+
 **For judges:** follow the [three-minute review route](docs/JUDGE_GUIDE.md), then
 inspect the [verification record](docs/VERIFICATION.md). The source includes
 **98 actual integration MCP calls**, a separate **7-read ChatGPT-directed MCP
@@ -35,7 +39,7 @@ npm install --prefix .tools --save-exact --legacy-peer-deps @2ndbrainlabs-ai/syn
 .venv/bin/python scripts/dev.py
 ```
 
-Open `http://127.0.0.1:8789` and use **Reset sample** for fresh fictional records. The reset-discovery command restores the pre-update source so the live endpoint-addition demonstration can be repeated. The launcher starts both underlying services and the review app together. It creates a random local approval-signing secret when one is not supplied. Keep the stack together: the operator API and services need the same secret, while MCP child processes must not receive it.
+Open `http://127.0.0.1:8789` and use **Reset scenario** for fresh fictional records. The reset-discovery command restores the pre-update source so the live endpoint-addition demonstration can be repeated. The launcher starts both underlying services and the review app together. It creates a random local approval-signing secret when one is not supplied. Keep the stack together: the operator API and services need the same secret, while MCP child processes must not receive it.
 
 The application uses a fixed, clearly labelled sample clock, **28 November 2026 at 18:00 IST**, so cutoffs and expected outcomes are reproducible when run later.
 
