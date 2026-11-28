@@ -1,0 +1,39 @@
+{
+  "synapse_version": "0.1.9",
+  "generation": "deterministic-local-auto",
+  "services": {
+    "orders": {
+      "command": "python3",
+      "args": [
+        "systems/orders/synapse_auto_server.py"
+      ],
+      "env": {
+        "ENDPOINT_BASE_URL": "http://127.0.0.1:8011"
+      },
+      "tools": {
+        "list_orders": "list_orders",
+        "get_order": "get_order",
+        "repair": "repair_order"
+      }
+    },
+    "fulfillment": {
+      "command": "python3",
+      "args": [
+        "systems/fulfillment/synapse_auto_server.py"
+      ],
+      "env": {
+        "ENDPOINT_BASE_URL": "http://127.0.0.1:8012"
+      },
+      "tools": {
+        "list_shipments": "list_shipments",
+        "list_inventory": "list_inventory",
+        "list_routes": "list_routes",
+        "list_reservations": "list_reservations",
+        "reserve": "reserve_stock",
+        "commit": "commit_reservation",
+        "release": "release_reservation",
+        "carrier_alerts": "get_carrier_alerts"
+      }
+    }
+  }
+}
