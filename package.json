@@ -1,0 +1,11 @@
+{
+  "name": "pact-delivery-copilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Delivery promise recovery across two Synapse-generated MCP systems",
+  "scripts": {
+    "dev": "python3 scripts/dev.py",
+    "build": "node scripts/build-site.mjs",
+    "test": "python3 -m unittest discover -s tests -v"
+  }
+}
