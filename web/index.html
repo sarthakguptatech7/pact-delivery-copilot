@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f0">
+  <meta name="description" content="PACT joins order and fulfillment evidence to recover delivery promises with a reviewed, costed plan.">
+  <title>PACT — Delivery promise recovery</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <div class="app-shell">
+    <aside class="navigation" aria-label="Primary navigation">
+      <a class="brand" href="#workspace" aria-label="PACT home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 5h15a11 11 0 0 1 0 22h-6v4H5V5Z" fill="currentColor"/><path d="M14 13h6a3 3 0 1 1 0 6h-6v-6Z" fill="#f5f5f0"/></svg>
+        <span>PACT<span class="brand-dot">.</span></span>
+      </a>
+      <p class="nav-caption">OPERATIONS</p>
+      <nav class="nav-list" aria-label="Views">
+        <button class="nav-link active" data-view="workspace" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Recovery desk</button>
+        <button class="nav-link" data-view="evidence"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5h-3v15h14V5h-3M9 3h6v4H9zM8 12h8M8 16h5"/></svg>Evidence<span class="nav-count" id="evidence-count">0</span></button>
+        <button class="nav-link" data-view="tools"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 7V3m6 4V3M7 7h10v5a5 5 0 0 1-10 0V7ZM12 17v4"/></svg>Tool registry<span class="nav-count" id="tools-count">—</span></button>
+        <button class="nav-link" data-view="audit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="19" r="2" fill="currentColor"/></svg>Audit trail</button>
+      </nav>
+      <div class="nav-bottom">
+        <div class="synapse-tag"><span class="connection-dot" id="connection-dot"></span><span>Powered by<br><strong>Synapse MCP</strong></span></div>
+        <p>Two systems.<br>One accountable decision.</p>
+        <button class="subtle-button" id="reset-button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6a7 7 0 1 1-1 7M4 2v4h4"/></svg>Reset scenario</button>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumb"><span class="workspace-dot"></span>PACT workspace<span class="breadcrumb-divider">/</span><strong id="breadcrumb-view">Recovery desk</strong></div>
+        <div class="topbar-right"><span class="mode-badge" id="mode-badge">Connecting</span><span class="operator-avatar" title="Operations workspace">OP</span></div>
+      </header>
+      <main id="main" tabindex="-1">
+        <div id="connection-banner" class="connection-banner" role="status" hidden></div>
+
+        <section class="view active" id="view-workspace" aria-labelledby="workspace-heading">
+          <div class="page-heading">
+            <div><p class="eyebrow">DELIVERY PROMISE RECOVERY</p><h1 id="workspace-heading">A promise is worth keeping.</h1><p class="page-description">Find the orders that need help. Recover them with evidence.</p></div>
+            <div class="scenario-clock"><span class="small-label">SCENARIO CLOCK</span><strong id="scenario-clock">28 Nov · 18:00 IST</strong><span>Frozen demonstration scenario</span></div>
+          </div>
+
+          <div class="system-strip" aria-label="Connected systems">
+            <div class="system-pill"><span class="system-icon order-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m3 6 7-4 7 4v8l-7 4-7-4V6Zm0 0 7 4 7-4M10 10v8M6 4l7 4"/></svg></span><span><strong>Orders</strong><span>Payments &amp; promises</span></span><span class="system-status" id="orders-status">Connecting</span></div>
+            <div class="system-join" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" fill="none"><path d="M8 6 3 12l5 6m8-12 5 6-5 6M9 12h6"/></svg><span></span></div>
+            <div class="system-pill"><span class="system-icon fulfillment-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 4h10v10H2V4Zm10 4h3l3 4v2h-6M6 14a2 2 0 1 1-4 0m14 0a2 2 0 1 1-4 0"/></svg></span><span><strong>Fulfillment</strong><span>Stock, routes &amp; cutoffs</span></span><span class="system-status" id="fulfillment-status">Connecting</span></div>
+            <div class="system-method"><span class="tiny-dot"></span>Independent codebases<span class="system-method-sub">Connected through generated MCP tools</span></div>
+          </div>
+
+          <section class="task-panel" aria-labelledby="task-heading">
+            <div class="section-kicker"><span class="step-number">01</span><h2 id="task-heading">Ask the operational question</h2><span class="planner-badge" title="A deterministic workflow calls real generated MCP tools. No embedded model is claimed."><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3h10v10H3zM6 6h4v4H6z"/></svg>Guided workflow</span></div>
+            <div class="question-choices" aria-label="Operational questions">
+              <button class="question-chip selected" data-question="late_paid_orders" aria-pressed="true"><span class="question-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg></span><span>Which paid orders will miss their promise?<small>Join payment status, deadline and fulfillment</small></span><span class="question-arrow"><svg class="inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button>
+              <button class="question-chip" data-question="rescue_under_budget" aria-pressed="false"><span class="question-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m3 10 4 4L17 4M3 5h5M12 15h5"/></svg></span><span>What can we rescue for ₹600?<small>Respect stock, carrier cutoffs and budget</small></span><span class="question-arrow"><svg class="inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button>
+            </div>
+            <div class="task-action"><p id="question-description">Trace the risk back to both systems before making a decision.</p><button class="button primary" id="analyze-button"><span>Analyze orders</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div>
+          </section>
+
+          <section class="metrics-grid" aria-label="Analysis summary">
+            <div class="metric"><span class="metric-label">Promises at risk</span><div class="metric-value" id="metric-risk">—</div><span class="metric-note" id="metric-risk-note">Awaiting analysis</span><span class="metric-accent orange"></span></div>
+            <div class="metric"><span class="metric-label">Paid order value at risk</span><div class="metric-value" id="metric-revenue">—</div><span class="metric-note">Order value, not realized loss</span><span class="metric-accent"></span></div>
+            <div class="metric"><span class="metric-label">Recovery budget</span><div class="metric-value" id="metric-budget">₹600</div><span class="metric-note">Maximum for this recovery query</span><span class="metric-accent"></span></div>
+            <div class="metric"><span class="metric-label">Estimated recovery cost</span><div class="metric-value" id="metric-cost">—</div><span class="metric-note" id="metric-cost-note">A reviewed plan comes next</span><span class="metric-accent blue"></span></div>
+          </section>
+
+          <div class="workspace-grid">
+            <div class="workspace-primary">
+              <section class="panel orders-panel" aria-labelledby="orders-heading">
+                <div class="panel-heading"><div><div class="section-kicker"><span class="step-number">02</span><h2 id="orders-heading">Recovery queue</h2></div><p id="orders-subtitle">The right action starts with the full picture.</p></div><div class="queue-actions"><span class="count-badge" id="order-count">0 orders</span><button class="button secondary" id="review-portfolio-button" hidden>Review recovery plan <svg class="inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div></div>
+                <div class="analysis-answer" id="analysis-answer" role="status" hidden></div>
+                <div class="table-wrap"><table class="orders-table"><thead><tr><th scope="col">Order</th><th scope="col">Promise</th><th scope="col">Risk &amp; recovery</th><th scope="col" class="align-right">Action</th></tr></thead><tbody id="orders-body"><tr class="empty-row"><td colspan="4"><div class="empty-state"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="m10 15 14-8 14 8v18l-14 8-14-8V15Zm0 0 14 8 14-8M24 23v18M17 11l14 8"/><circle cx="37" cy="36" r="8" fill="#fff"/><path d="M37 32v4l3 1"/></svg><strong>Every recovery starts with a question.</strong><p>Analyze the seeded orders to surface risk<br>and inspect the evidence behind it.</p></div></td></tr></tbody></table></div>
+                <div class="panel-footnote"><span class="tiny-dot"></span><span id="queue-footnote">Fictional orders · No customer data or payment execution</span></div>
+              </section>
+
+              <section class="panel evidence-preview" aria-labelledby="evidence-heading">
+                <div class="panel-heading compact"><div class="section-kicker"><span class="step-number">03</span><h2 id="evidence-heading">The evidence join</h2></div><button class="text-button" data-view="evidence">Open evidence <svg class="inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></button></div>
+                <div class="join-diagram" aria-label="Orders evidence and fulfillment evidence join into a recovery decision"><div class="join-source"><span class="system-icon order-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6M7 11h6"/></svg></span><strong>Orders</strong><span>Paid · promise · value</span></div><div class="join-line" aria-hidden="true"></div><div class="join-node"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4v4a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V4M12 12v8M9 17l3 3 3-3"/></svg><span>Order ID</span></div><div class="join-line" aria-hidden="true"></div><div class="join-source"><span class="system-icon fulfillment-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m3 6 7-4 7 4v8l-7 4-7-4V6Zm0 0 7 4 7-4M10 10v8"/></svg></span><strong>Fulfillment</strong><span>Stock · route · cutoff</span></div></div>
+                <div class="evidence-preview-list" id="evidence-preview-list"><p class="muted">Tool-level provenance appears here after analysis.</p></div>
+              </section>
+            </div>
+
+            <aside class="recovery-sidebar">
+              <section class="panel plan-panel" aria-labelledby="plan-heading">
+                <div class="panel-heading compact"><div class="section-kicker"><span class="step-number">04</span><h2 id="plan-heading">Review the recovery</h2></div><span class="small-pill" id="plan-status">No plan</span></div>
+                <div id="plan-content"><div class="plan-empty"><div class="plan-empty-icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M10 7H6v21h20V7h-4M12 4h8v6h-8zM11 16l3 3 7-7M11 23h10"/></svg></div><h3>A clear plan.<br>An explicit approval.</h3><p>Select an order to see its recovery cost, exact changes and source evidence.</p><div class="plan-principles"><span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>Budget checked</span><span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>Approval bound to plan</span><span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>Compensation on failure</span></div></div></div>
+              </section>
+              <section class="discovery-card"><div class="discovery-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2 6 6 3-6 2-2 7-2-7-7-2 7-3 2-6Z"/></svg></div><p class="eyebrow">WHEN THE SYSTEM CHANGES</p><h3>New signal. Better decision.</h3><p id="discovery-description">A carrier alert can change the best recovery. Discover the new endpoint and update the MCP tool registry.</p><button class="button secondary" id="discover-button">Discover carrier alerts <svg class="inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></button><span class="discovery-note" id="discovery-note">Runs Synapse endpoint discovery</span></section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-evidence" aria-labelledby="evidence-page-heading" hidden>
+          <div class="page-heading"><div><p class="eyebrow">TRACEABLE BY DESIGN</p><h1 id="evidence-page-heading">Show your working.</h1><p class="page-description">Source records, actual tool calls and the reasoning boundary.</p></div><button class="button secondary" id="export-button">Export evidence <svg class="inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v13M5 11l5 5 5-5"/></svg></button></div>
+          <div class="explanation-banner"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><p><strong>Guided workflow, real tool execution.</strong> The hosted desk uses a deterministic policy planner. An external agent transcript is shown separately only when it has been recorded and verified. All orders in this demonstration are fictional.</p></div>
+          <div class="evidence-layout"><section class="panel"><div class="panel-heading"><h2>Cross-system evidence</h2><span class="small-pill" id="evidence-source-label">Awaiting run</span></div><div id="full-evidence" class="evidence-records"><div class="blank-panel"><strong>No analysis yet.</strong><p>Run one of the operational questions to inspect its source evidence.</p><button class="text-button" data-view="workspace">Go to recovery desk <svg class="inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div></div></section><section class="panel"><div class="panel-heading"><h2>MCP tool trace</h2><span class="small-pill">Generated tools</span></div><div id="tool-trace" class="trace-list"><p class="muted pad">Actual calls will appear after analysis.</p></div></section></div>
+          <section class="panel external-agent-panel"><div class="panel-heading"><div><h2>External agent verification</h2><p>A separate record of an agent using the generated MCP tools.</p></div><div class="queue-actions"><span class="small-pill" id="agent-verification-badge">Not loaded</span><button class="text-button" id="refresh-agent-button">Refresh record <svg class="inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 7a6 6 0 1 0 0 6M16 3v4h-4"/></svg></button></div></div><div id="agent-verification-content" class="pad"><p class="muted">No verified external agent transcript is loaded in this session.</p></div></section>
+        </section>
+
+        <section class="view" id="view-tools" aria-labelledby="tools-page-heading" hidden>
+          <div class="page-heading"><div><p class="eyebrow">TWO CODEBASES, ONE WORKFLOW</p><h1 id="tools-page-heading">Capabilities, made visible.</h1><p class="page-description">Tools generated from the services your operation already runs.</p></div><button class="button primary" id="registry-discover-button">Discover new endpoint <svg class="inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></button></div>
+          <div class="registry-summary"><div><span class="small-label">ORDERS SERVICE</span><strong>Promises &amp; payments</strong><span>Independent Python codebase</span></div><div><span class="small-label">FULFILLMENT SERVICE</span><strong>Stock &amp; delivery routes</strong><span>Independent Python codebase</span></div><div><span class="small-label">MCP GENERATION</span><strong>Synapse CLI</strong><code>build --local --auto</code></div></div>
+          <section class="panel"><div class="panel-heading"><div><h2>Active tool registry</h2><p>New capabilities must be discovered before the workflow can use them.</p></div><span class="count-badge" id="registry-tool-count">— tools</span></div><div id="registry-list" class="registry-list"><div class="blank-panel"><strong>Connecting to the tool registry.</strong><p>The registry is read from the running services.</p></div></div></section>
+          <section class="panel external-agent-panel" id="registry-agent-panel" hidden><div class="panel-heading"><h2>External assistant's registry record</h2><span class="success-pill">Recorded MCP session</span></div><div class="pad" id="registry-agent-content"></div></section>
+          <section class="panel discovery-results" id="discovery-results" hidden><div class="panel-heading"><h2>Discovery receipt</h2><span class="success-pill">Registry updated</span></div><div id="discovery-results-content" class="pad"></div></section>
+        </section>
+
+        <section class="view" id="view-audit" aria-labelledby="audit-page-heading" hidden>
+          <div class="page-heading"><div><p class="eyebrow">DECISIONS WITH RECEIPTS</p><h1 id="audit-page-heading">Every change, accounted for.</h1><p class="page-description">Plans, approvals, execution steps and compensation results.</p></div><span class="small-pill">Session audit</span></div>
+          <section class="panel"><div class="panel-heading"><h2>Activity timeline</h2><span class="count-badge" id="audit-count">0 events</span></div><div id="audit-list" class="audit-list"><div class="blank-panel"><strong>The audit trail starts with your first run.</strong><p>Reviewable actions and their outcomes appear here.</p></div></div></section>
+        </section>
+
+        <footer class="workspace-footer"><span>PACT <span class="footer-dot">·</span> Delivery promise recovery</span><span>Seeded scenario <span class="footer-dot">·</span> Built for the Synapse Vibe-a-thon</span></footer>
+      </main>
+    </div>
+  </div>
+  <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description"><form method="dialog"><div class="dialog-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 20h20L12 3ZM12 9v5M12 17v1"/></svg></div><h2 id="confirm-title">Reset the scenario?</h2><p id="confirm-description">This restores the fictional order and fulfillment data and clears the current plan.</p><div class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" id="confirm-action" value="confirm">Reset scenario</button></div></form></dialog>
+</body>
+</html>
