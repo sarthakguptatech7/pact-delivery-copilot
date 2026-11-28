@@ -1,0 +1,269 @@
+{
+  "orders": [
+    {
+      "name": "list_orders",
+      "title": null,
+      "description": "List fictional orders including payment, promised delivery, value and current versions.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_ordersArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "get_order",
+      "title": null,
+      "description": "Read one order and its current version before applying an approved repair.",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "default": null,
+            "title": "Order Id"
+          }
+        },
+        "title": "get_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "repair_order",
+      "title": null,
+      "description": "Book a version-checked order recovery after an operator has approved the exact signed plan.",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "default": null,
+            "title": "Order Id"
+          },
+          "expected_version": {
+            "default": null,
+            "title": "Expected Version"
+          },
+          "reservation_id": {
+            "default": null,
+            "title": "Reservation Id"
+          },
+          "route_id": {
+            "default": null,
+            "title": "Route Id"
+          },
+          "approval_id": {
+            "default": null,
+            "title": "Approval Id"
+          },
+          "approval_token": {
+            "default": null,
+            "title": "Approval Token"
+          },
+          "idempotency_key": {
+            "default": null,
+            "title": "Idempotency Key"
+          }
+        },
+        "title": "repair_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    }
+  ],
+  "fulfillment": [
+    {
+      "name": "list_shipments",
+      "title": null,
+      "description": "List current shipment estimates for joining against order promises and payment state.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_shipmentsArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "list_inventory",
+      "title": null,
+      "description": "Read available stock and optimistic versions in each fulfillment warehouse.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_inventoryArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "list_routes",
+      "title": null,
+      "description": "Read carrier routes, INR costs, delivery estimates, hub IDs and dispatch cutoffs.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_routesArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "list_reservations",
+      "title": null,
+      "description": "Inspect recovery reservation states after success, compensation or uncertain execution.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_reservationsArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "reserve_stock",
+      "title": null,
+      "description": "Reserve exact approved stock on a valid route with version checks and idempotency.",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "default": null,
+            "title": "Order Id"
+          },
+          "route_id": {
+            "default": null,
+            "title": "Route Id"
+          },
+          "sku": {
+            "default": null,
+            "title": "Sku"
+          },
+          "quantity": {
+            "default": null,
+            "title": "Quantity"
+          },
+          "expected_inventory_version": {
+            "default": null,
+            "title": "Expected Inventory Version"
+          },
+          "expected_route_version": {
+            "default": null,
+            "title": "Expected Route Version"
+          },
+          "approval_id": {
+            "default": null,
+            "title": "Approval Id"
+          },
+          "approval_token": {
+            "default": null,
+            "title": "Approval Token"
+          },
+          "idempotency_key": {
+            "default": null,
+            "title": "Idempotency Key"
+          }
+        },
+        "title": "reserve_stockArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "commit_reservation",
+      "title": null,
+      "description": "Finalize this exact approved reservation after the order repair succeeds.",
+      "inputSchema": {
+        "properties": {
+          "reservation_id": {
+            "default": null,
+            "title": "Reservation Id"
+          },
+          "expected_version": {
+            "default": null,
+            "title": "Expected Version"
+          },
+          "approval_id": {
+            "default": null,
+            "title": "Approval Id"
+          },
+          "approval_token": {
+            "default": null,
+            "title": "Approval Token"
+          },
+          "idempotency_key": {
+            "default": null,
+            "title": "Idempotency Key"
+          }
+        },
+        "title": "commit_reservationArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "release_reservation",
+      "title": null,
+      "description": "Compensate a failed order repair by releasing its still-reserved stock; committed stock is protected.",
+      "inputSchema": {
+        "properties": {
+          "reservation_id": {
+            "default": null,
+            "title": "Reservation Id"
+          },
+          "expected_version": {
+            "default": null,
+            "title": "Expected Version"
+          },
+          "approval_id": {
+            "default": null,
+            "title": "Approval Id"
+          },
+          "approval_token": {
+            "default": null,
+            "title": "Approval Token"
+          },
+          "idempotency_key": {
+            "default": null,
+            "title": "Idempotency Key"
+          }
+        },
+        "title": "release_reservationArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    }
+  ]
+}
