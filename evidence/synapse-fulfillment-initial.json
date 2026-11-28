@@ -1,0 +1,29 @@
+{
+  "cli_package": "@2ndbrainlabs-ai/synapse-cli",
+  "cli_version": "0.1.9",
+  "official_source_commit": "26a4b1a99d3e6dd76dfbc72e17eabb9f0aaf002a",
+  "mode": "local-auto",
+  "model_calls": 0,
+  "synapse_account_required": false,
+  "note": "The supported keyless provider configuration is validated but never invoked in deterministic Auto mode.",
+  "selected_endpoints": [
+    "GET /shipments",
+    "GET /inventory",
+    "GET /routes",
+    "GET /reservations",
+    "POST /reservations",
+    "POST /reservations/{reservation_id}/commit",
+    "POST /reservations/{reservation_id}/release"
+  ],
+  "generated_sha256": "a5e8ec07c0d3385dfa5fe6fbef5b30c10e23450b8f86f3f8f7d9716400f87cf0",
+  "source_sha256": "c2924b6c1784819f1647f7825a0fd1b6530d72099b40b22257470ea5fa8f3190",
+  "tools": [
+    "list_shipments",
+    "list_inventory",
+    "list_routes",
+    "list_reservations",
+    "reserve_stock",
+    "commit_reservation",
+    "release_reservation"
+  ]
+}

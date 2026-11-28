@@ -1,0 +1,690 @@
+{
+  "metadata": {
+    "project": "PACT",
+    "question": "Which paid orders will miss their promised delivery, and which can we rescue within a 600 INR additional shipping budget? After a carrier capability is added, reassess the same plan using the new evidence.",
+    "startedAt": 1795878965.2487257,
+    "transport": "MCP stdio",
+    "synthetic": true,
+    "reasoningSource": "External coding assistant supplied tool selections and final answers",
+    "provenance": "Descriptive session record; not cryptographic model-identity attestation",
+    "internalModelInvocation": false,
+    "finishedAt": 1795879088.437561
+  },
+  "events": [
+    {
+      "timestamp": 1795878966.3576481,
+      "event": "tools/list",
+      "schemaHash": "9777eb884da2be606409c03631f8437e4de9e2f0717859143017eedf071c475c",
+      "tools": [
+        {
+          "name": "list_orders",
+          "system": "orders",
+          "description": "List fictional orders including payment, promised delivery, value and current versions.",
+          "inputSchema": {
+            "properties": {},
+            "title": "list_ordersArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "get_order",
+          "system": "orders",
+          "description": "Read one order and its current version before applying an approved repair.",
+          "inputSchema": {
+            "properties": {
+              "order_id": {
+                "default": null,
+                "title": "Order Id"
+              }
+            },
+            "title": "get_orderArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "repair_order",
+          "system": "orders",
+          "description": "Book a version-checked order recovery after an operator has approved the exact signed plan.",
+          "inputSchema": {
+            "properties": {
+              "order_id": {
+                "default": null,
+                "title": "Order Id"
+              },
+              "expected_version": {
+                "default": null,
+                "title": "Expected Version"
+              },
+              "reservation_id": {
+                "default": null,
+                "title": "Reservation Id"
+              },
+              "route_id": {
+                "default": null,
+                "title": "Route Id"
+              },
+              "approval_id": {
+                "default": null,
+                "title": "Approval Id"
+              },
+              "approval_token": "[redacted]",
+              "idempotency_key": {
+                "default": null,
+                "title": "Idempotency Key"
+              }
+            },
+            "title": "repair_orderArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "list_shipments",
+          "system": "fulfillment",
+          "description": "List current shipment estimates for joining against order promises and payment state.",
+          "inputSchema": {
+            "properties": {},
+            "title": "list_shipmentsArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "list_inventory",
+          "system": "fulfillment",
+          "description": "Read available stock and optimistic versions in each fulfillment warehouse.",
+          "inputSchema": {
+            "properties": {},
+            "title": "list_inventoryArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "list_routes",
+          "system": "fulfillment",
+          "description": "Read carrier routes, INR costs, delivery estimates, hub IDs and dispatch cutoffs.",
+          "inputSchema": {
+            "properties": {},
+            "title": "list_routesArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "list_reservations",
+          "system": "fulfillment",
+          "description": "Inspect recovery reservation states after success, compensation or uncertain execution.",
+          "inputSchema": {
+            "properties": {},
+            "title": "list_reservationsArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "reserve_stock",
+          "system": "fulfillment",
+          "description": "Reserve exact approved stock on a valid route with version checks and idempotency.",
+          "inputSchema": {
+            "properties": {
+              "order_id": {
+                "default": null,
+                "title": "Order Id"
+              },
+              "route_id": {
+                "default": null,
+                "title": "Route Id"
+              },
+              "sku": {
+                "default": null,
+                "title": "Sku"
+              },
+              "quantity": {
+                "default": null,
+                "title": "Quantity"
+              },
+              "expected_inventory_version": {
+                "default": null,
+                "title": "Expected Inventory Version"
+              },
+              "expected_route_version": {
+                "default": null,
+                "title": "Expected Route Version"
+              },
+              "approval_id": {
+                "default": null,
+                "title": "Approval Id"
+              },
+              "approval_token": "[redacted]",
+              "idempotency_key": {
+                "default": null,
+                "title": "Idempotency Key"
+              }
+            },
+            "title": "reserve_stockArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "commit_reservation",
+          "system": "fulfillment",
+          "description": "Finalize this exact approved reservation after the order repair succeeds.",
+          "inputSchema": {
+            "properties": {
+              "reservation_id": {
+                "default": null,
+                "title": "Reservation Id"
+              },
+              "expected_version": {
+                "default": null,
+                "title": "Expected Version"
+              },
+              "approval_id": {
+                "default": null,
+                "title": "Approval Id"
+              },
+              "approval_token": "[redacted]",
+              "idempotency_key": {
+                "default": null,
+                "title": "Idempotency Key"
+              }
+            },
+            "title": "commit_reservationArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "release_reservation",
+          "system": "fulfillment",
+          "description": "Compensate a failed order repair by releasing its still-reserved stock; committed stock is protected.",
+          "inputSchema": {
+            "properties": {
+              "reservation_id": {
+                "default": null,
+                "title": "Reservation Id"
+              },
+              "expected_version": {
+                "default": null,
+                "title": "Expected Version"
+              },
+              "approval_id": {
+                "default": null,
+                "title": "Approval Id"
+              },
+              "approval_token": "[redacted]",
+              "idempotency_key": {
+                "default": null,
+                "title": "Idempotency Key"
+              }
+            },
+            "title": "release_reservationArguments",
+            "type": "object"
+          },
+          "isNew": false
+        }
+      ]
+    },
+    {
+      "event": "external_assistant_tool_request",
+      "timestamp": 1795878993.9723804,
+      "server": "orders",
+      "tool": "list_orders",
+      "arguments": {},
+      "intent": "Read order promises, paid status and values for the delivery-risk question."
+    },
+    {
+      "event": "external_assistant_tool_request",
+      "timestamp": 1795878993.9825115,
+      "server": "fulfillment",
+      "tool": "list_shipments",
+      "arguments": {},
+      "intent": "Read shipment ETAs and join them to Orders by order_id."
+    },
+    {
+      "event": "external_assistant_answer",
+      "timestamp": 1795879005.6072462,
+      "answer": "For the fictional scenario at 28 November 2026, 18:00 IST, five paid orders are at risk: O-1001 Bengaluru ₹2,499; O-1002 Mumbai ₹3,999; O-1003 Delhi ₹1,799; O-1004 Pune ₹2,499; O-1005 Hyderabad ₹4,999. Their combined order value is ₹15,795. Each shipment ETA is 30 November at 21:00 IST, 25 hours after the order promise of 29 November at 20:00 IST. I joined Orders and Fulfillment on order_id. O-1007 is excluded because payment is pending; O-1006 and O-1008 are excluded because their shipments are on time. These are synthetic records, not customer outcomes."
+    },
+    {
+      "event": "external_assistant_tool_request",
+      "timestamp": 1795879005.6092184,
+      "server": "fulfillment",
+      "tool": "list_inventory",
+      "arguments": {},
+      "intent": "Check warehouse stock and versions before recommending any recovery."
+    },
+    {
+      "event": "external_assistant_tool_request",
+      "timestamp": 1795879005.617737,
+      "server": "fulfillment",
+      "tool": "list_routes",
+      "arguments": {},
+      "intent": "Read candidate carrier prices, destinations, cutoffs and delivery times for the 600 INR budget."
+    },
+    {
+      "event": "external_assistant_answer",
+      "timestamp": 1795879021.56789,
+      "answer": "Before carrier-alert discovery, the best feasible recovery portfolio under ₹600 is O-1003 via R-03 for ₹160, O-1004 via R-04 for ₹140, and O-1005 via R-05 for ₹300. Total additional shipping is ₹600 and the covered fictional order value is ₹9,297. These routes match the destinations, meet the promised time and have matching stock; their dispatch cutoffs have not passed at the scenario clock. R-08 is excluded even though it is cheaper because its 17:00 cutoff has already passed. This is a recommendation only: no writes were requested, and an operator must review the exact plan before recovery."
+    },
+    {
+      "event": "tools/list_after_reconnect",
+      "timestamp": 1795879068.2719598,
+      "beforeHash": "9777eb884da2be606409c03631f8437e4de9e2f0717859143017eedf071c475c",
+      "schemaHash": "6f1bcd6b1b50a106ecfe5f6c3a2657048802e07484e394a768d50245d105b776",
+      "tools": [
+        {
+          "name": "list_orders",
+          "system": "orders",
+          "description": "List fictional orders including payment, promised delivery, value and current versions.",
+          "inputSchema": {
+            "properties": {},
+            "title": "list_ordersArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "get_order",
+          "system": "orders",
+          "description": "Read one order and its current version before applying an approved repair.",
+          "inputSchema": {
+            "properties": {
+              "order_id": {
+                "default": null,
+                "title": "Order Id"
+              }
+            },
+            "title": "get_orderArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "repair_order",
+          "system": "orders",
+          "description": "Book a version-checked order recovery after an operator has approved the exact signed plan.",
+          "inputSchema": {
+            "properties": {
+              "order_id": {
+                "default": null,
+                "title": "Order Id"
+              },
+              "expected_version": {
+                "default": null,
+                "title": "Expected Version"
+              },
+              "reservation_id": {
+                "default": null,
+                "title": "Reservation Id"
+              },
+              "route_id": {
+                "default": null,
+                "title": "Route Id"
+              },
+              "approval_id": {
+                "default": null,
+                "title": "Approval Id"
+              },
+              "approval_token": "[redacted]",
+              "idempotency_key": {
+                "default": null,
+                "title": "Idempotency Key"
+              }
+            },
+            "title": "repair_orderArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "list_shipments",
+          "system": "fulfillment",
+          "description": "List current shipment estimates for joining against order promises and payment state.",
+          "inputSchema": {
+            "properties": {},
+            "title": "list_shipmentsArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "list_inventory",
+          "system": "fulfillment",
+          "description": "Read available stock and optimistic versions in each fulfillment warehouse.",
+          "inputSchema": {
+            "properties": {},
+            "title": "list_inventoryArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "list_routes",
+          "system": "fulfillment",
+          "description": "Read carrier routes, INR costs, delivery estimates, hub IDs and dispatch cutoffs.",
+          "inputSchema": {
+            "properties": {},
+            "title": "list_routesArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "list_reservations",
+          "system": "fulfillment",
+          "description": "Inspect recovery reservation states after success, compensation or uncertain execution.",
+          "inputSchema": {
+            "properties": {},
+            "title": "list_reservationsArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "reserve_stock",
+          "system": "fulfillment",
+          "description": "Reserve exact approved stock on a valid route with version checks and idempotency.",
+          "inputSchema": {
+            "properties": {
+              "order_id": {
+                "default": null,
+                "title": "Order Id"
+              },
+              "route_id": {
+                "default": null,
+                "title": "Route Id"
+              },
+              "sku": {
+                "default": null,
+                "title": "Sku"
+              },
+              "quantity": {
+                "default": null,
+                "title": "Quantity"
+              },
+              "expected_inventory_version": {
+                "default": null,
+                "title": "Expected Inventory Version"
+              },
+              "expected_route_version": {
+                "default": null,
+                "title": "Expected Route Version"
+              },
+              "approval_id": {
+                "default": null,
+                "title": "Approval Id"
+              },
+              "approval_token": "[redacted]",
+              "idempotency_key": {
+                "default": null,
+                "title": "Idempotency Key"
+              }
+            },
+            "title": "reserve_stockArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "commit_reservation",
+          "system": "fulfillment",
+          "description": "Finalize this exact approved reservation after the order repair succeeds.",
+          "inputSchema": {
+            "properties": {
+              "reservation_id": {
+                "default": null,
+                "title": "Reservation Id"
+              },
+              "expected_version": {
+                "default": null,
+                "title": "Expected Version"
+              },
+              "approval_id": {
+                "default": null,
+                "title": "Approval Id"
+              },
+              "approval_token": "[redacted]",
+              "idempotency_key": {
+                "default": null,
+                "title": "Idempotency Key"
+              }
+            },
+            "title": "commit_reservationArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "release_reservation",
+          "system": "fulfillment",
+          "description": "Compensate a failed order repair by releasing its still-reserved stock; committed stock is protected.",
+          "inputSchema": {
+            "properties": {
+              "reservation_id": {
+                "default": null,
+                "title": "Reservation Id"
+              },
+              "expected_version": {
+                "default": null,
+                "title": "Expected Version"
+              },
+              "approval_id": {
+                "default": null,
+                "title": "Approval Id"
+              },
+              "approval_token": "[redacted]",
+              "idempotency_key": {
+                "default": null,
+                "title": "Idempotency Key"
+              }
+            },
+            "title": "release_reservationArguments",
+            "type": "object"
+          },
+          "isNew": false
+        },
+        {
+          "name": "get_carrier_alerts",
+          "system": "fulfillment",
+          "description": "Read active carrier hub outages before selecting or approving a recovery route.",
+          "inputSchema": {
+            "properties": {},
+            "title": "get_carrier_alertsArguments",
+            "type": "object"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "event": "external_assistant_tool_request",
+      "timestamp": 1795879075.2990363,
+      "server": "fulfillment",
+      "tool": "get_carrier_alerts",
+      "arguments": {},
+      "intent": "Use the newly discovered carrier-alert capability before keeping the earlier recovery recommendation."
+    },
+    {
+      "event": "external_assistant_tool_request",
+      "timestamp": 1795879075.3140268,
+      "server": "fulfillment",
+      "tool": "list_inventory",
+      "arguments": {},
+      "intent": "Refresh shared stock after the capability update to avoid recommending from a stale snapshot."
+    },
+    {
+      "event": "external_assistant_tool_request",
+      "timestamp": 1795879075.321263,
+      "server": "orders",
+      "tool": "list_orders",
+      "arguments": {},
+      "intent": "Confirm that no order was changed by the read-only agent session before revising the plan."
+    },
+    {
+      "event": "external_assistant_answer",
+      "timestamp": 1795879088.4343975,
+      "answer": "The new get_carrier_alerts tool reports ALERT-MUM-01: Jetline routes R-02 and R-04 are blocked by a fictional Mumbai hub outage. I withdraw the earlier recommendation because it relied on R-04. With current stock unchanged, the revised best portfolio is O-1001 via R-01 for ₹180 and O-1005 via R-05 for ₹300: ₹480 total shipping and ₹7,498 in covered fictional order value, leaving ₹120 of the budget unused. O-1004 plus O-1005 covers the same order value but costs ₹560 through the alternative Pune route, so the lower-cost tie-break selects O-1001. The old reviewed plan must be invalidated and the new plan explicitly approved before execution. The refreshed tools/list changed from 10 to 11 tools and I used the newly generated tool; the order readback confirms this session made no writes."
+    }
+  ],
+  "trace": [
+    {
+      "sequence": 1,
+      "timestamp": 1795878993.9724145,
+      "system": "orders",
+      "operation": "list_orders",
+      "tool": "list_orders",
+      "arguments": {},
+      "intent": "Read order promises, paid status and values for the delivery-risk question.",
+      "transport": "MCP stdio",
+      "schemaHash": "9777eb884da2be606409c03631f8437e4de9e2f0717859143017eedf071c475c",
+      "rawResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"as_of\": \"2026-11-28T18:00:00+05:30\",\n  \"currency\": \"INR\",\n  \"orders\": [\n    {\n      \"order_id\": \"O-1001\",\n      \"customer_name\": \"Anika Rao\",\n      \"city\": \"Bengaluru\",\n      \"sku\": \"SKU-HEADPHONES\",\n      \"quantity\": 1,\n      \"value_inr\": 2499,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1002\",\n      \"customer_name\": \"Kabir Shah\",\n      \"city\": \"Mumbai\",\n      \"sku\": \"SKU-SPEAKER\",\n      \"quantity\": 1,\n      \"value_inr\": 3999,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1003\",\n      \"customer_name\": \"Meera Sethi\",\n      \"city\": \"Delhi\",\n      \"sku\": \"SKU-KEYBOARD\",\n      \"quantity\": 1,\n      \"value_inr\": 1799,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1004\",\n      \"customer_name\": \"Rohan Joshi\",\n      \"city\": \"Pune\",\n      \"sku\": \"SKU-HEADPHONES\",\n      \"quantity\": 1,\n      \"value_inr\": 2499,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1005\",\n      \"customer_name\": \"Isha Reddy\",\n      \"city\": \"Hyderabad\",\n      \"sku\": \"SKU-WATCH\",\n      \"quantity\": 1,\n      \"value_inr\": 4999,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1006\",\n      \"customer_name\": \"Arjun Iyer\",\n      \"city\": \"Chennai\",\n      \"sku\": \"SKU-SPEAKER\",\n      \"quantity\": 1,\n      \"value_inr\": 3999,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1007\",\n      \"customer_name\": \"Tara Malik\",\n      \"city\": \"Delhi\",\n      \"sku\": \"SKU-KEYBOARD\",\n      \"quantity\": 1,\n      \"value_inr\": 1799,\n      \"payment_status\": \"pending\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1008\",\n      \"customer_name\": \"Dev Menon\",\n      \"city\": \"Bengaluru\",\n      \"sku\": \"SKU-WATCH\",\n      \"quantity\": 1,\n      \"value_inr\": 4999,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    }\n  ]\n}"
+          }
+        ],
+        "isError": false
+      },
+      "ok": true,
+      "elapsedMs": 8.2
+    },
+    {
+      "sequence": 2,
+      "timestamp": 1795878993.982524,
+      "system": "fulfillment",
+      "operation": "list_shipments",
+      "tool": "list_shipments",
+      "arguments": {},
+      "intent": "Read shipment ETAs and join them to Orders by order_id.",
+      "transport": "MCP stdio",
+      "schemaHash": "9777eb884da2be606409c03631f8437e4de9e2f0717859143017eedf071c475c",
+      "rawResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"as_of\": \"2026-11-28T18:00:00+05:30\",\n  \"shipments\": [\n    {\n      \"shipment_id\": \"S-1001\",\n      \"order_id\": \"O-1001\",\n      \"carrier_id\": \"legacy-line\",\n      \"estimated_delivery\": \"2026-11-30T21:00:00+05:30\",\n      \"status\": \"in_transit\",\n      \"version\": 1\n    },\n    {\n      \"shipment_id\": \"S-1002\",\n      \"order_id\": \"O-1002\",\n      \"carrier_id\": \"legacy-line\",\n      \"estimated_delivery\": \"2026-11-30T21:00:00+05:30\",\n      \"status\": \"in_transit\",\n      \"version\": 1\n    },\n    {\n      \"shipment_id\": \"S-1003\",\n      \"order_id\": \"O-1003\",\n      \"carrier_id\": \"legacy-line\",\n      \"estimated_delivery\": \"2026-11-30T21:00:00+05:30\",\n      \"status\": \"in_transit\",\n      \"version\": 1\n    },\n    {\n      \"shipment_id\": \"S-1004\",\n      \"order_id\": \"O-1004\",\n      \"carrier_id\": \"legacy-line\",\n      \"estimated_delivery\": \"2026-11-30T21:00:00+05:30\",\n      \"status\": \"in_transit\",\n      \"version\": 1\n    },\n    {\n      \"shipment_id\": \"S-1005\",\n      \"order_id\": \"O-1005\",\n      \"carrier_id\": \"legacy-line\",\n      \"estimated_delivery\": \"2026-11-30T21:00:00+05:30\",\n      \"status\": \"in_transit\",\n      \"version\": 1\n    },\n    {\n      \"shipment_id\": \"S-1006\",\n      \"order_id\": \"O-1006\",\n      \"carrier_id\": \"legacy-line\",\n      \"estimated_delivery\": \"2026-11-29T17:00:00+05:30\",\n      \"status\": \"in_transit\",\n      \"version\": 1\n    },\n    {\n      \"shipment_id\": \"S-1007\",\n      \"order_id\": \"O-1007\",\n      \"carrier_id\": \"legacy-line\",\n      \"estimated_delivery\": \"2026-11-30T21:00:00+05:30\",\n      \"status\": \"in_transit\",\n      \"version\": 1\n    },\n    {\n      \"shipment_id\": \"S-1008\",\n      \"order_id\": \"O-1008\",\n      \"carrier_id\": \"legacy-line\",\n      \"estimated_delivery\": \"2026-11-29T17:00:00+05:30\",\n      \"status\": \"in_transit\",\n      \"version\": 1\n    }\n  ]\n}"
+          }
+        ],
+        "isError": false
+      },
+      "ok": true,
+      "elapsedMs": 6.28
+    },
+    {
+      "sequence": 3,
+      "timestamp": 1795879005.6092315,
+      "system": "fulfillment",
+      "operation": "list_inventory",
+      "tool": "list_inventory",
+      "arguments": {},
+      "intent": "Check warehouse stock and versions before recommending any recovery.",
+      "transport": "MCP stdio",
+      "schemaHash": "9777eb884da2be606409c03631f8437e4de9e2f0717859143017eedf071c475c",
+      "rawResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"as_of\": \"2026-11-28T18:00:00+05:30\",\n  \"inventory\": [\n    {\n      \"warehouse_id\": \"BLR\",\n      \"sku\": \"SKU-HEADPHONES\",\n      \"available\": 1,\n      \"version\": 1\n    },\n    {\n      \"warehouse_id\": \"BLR\",\n      \"sku\": \"SKU-SPEAKER\",\n      \"available\": 1,\n      \"version\": 1\n    },\n    {\n      \"warehouse_id\": \"BLR\",\n      \"sku\": \"SKU-WATCH\",\n      \"available\": 1,\n      \"version\": 1\n    },\n    {\n      \"warehouse_id\": \"DEL\",\n      \"sku\": \"SKU-KEYBOARD\",\n      \"available\": 1,\n      \"version\": 1\n    },\n    {\n      \"warehouse_id\": \"MUM\",\n      \"sku\": \"SKU-HEADPHONES\",\n      \"available\": 1,\n      \"version\": 1\n    },\n    {\n      \"warehouse_id\": \"MUM\",\n      \"sku\": \"SKU-SPEAKER\",\n      \"available\": 1,\n      \"version\": 1\n    }\n  ]\n}"
+          }
+        ],
+        "isError": false
+      },
+      "ok": true,
+      "elapsedMs": 6.81
+    },
+    {
+      "sequence": 4,
+      "timestamp": 1795879005.6177456,
+      "system": "fulfillment",
+      "operation": "list_routes",
+      "tool": "list_routes",
+      "arguments": {},
+      "intent": "Read candidate carrier prices, destinations, cutoffs and delivery times for the 600 INR budget.",
+      "transport": "MCP stdio",
+      "schemaHash": "9777eb884da2be606409c03631f8437e4de9e2f0717859143017eedf071c475c",
+      "rawResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"as_of\": \"2026-11-28T18:00:00+05:30\",\n  \"routes\": [\n    {\n      \"route_id\": \"R-01\",\n      \"carrier_id\": \"swift\",\n      \"carrier_name\": \"Swift\",\n      \"hub_id\": \"BLR-HUB\",\n      \"warehouse_id\": \"BLR\",\n      \"destination\": \"Bengaluru\",\n      \"price_inr\": 180,\n      \"estimated_delivery\": \"2026-11-29T18:00:00+05:30\",\n      \"cutoff_at\": \"2026-11-28T20:00:00+05:30\",\n      \"active\": true,\n      \"version\": 1\n    },\n    {\n      \"route_id\": \"R-02\",\n      \"carrier_id\": \"jetline\",\n      \"carrier_name\": \"Jetline\",\n      \"hub_id\": \"MUM-HUB\",\n      \"warehouse_id\": \"MUM\",\n      \"destination\": \"Mumbai\",\n      \"price_inr\": 220,\n      \"estimated_delivery\": \"2026-11-29T17:00:00+05:30\",\n      \"cutoff_at\": \"2026-11-28T20:00:00+05:30\",\n      \"active\": true,\n      \"version\": 1\n    },\n    {\n      \"route_id\": \"R-03\",\n      \"carrier_id\": \"swift\",\n      \"carrier_name\": \"Swift\",\n      \"hub_id\": \"DEL-HUB\",\n      \"warehouse_id\": \"DEL\",\n      \"destination\": \"Delhi\",\n      \"price_inr\": 160,\n      \"estimated_delivery\": \"2026-11-29T18:00:00+05:30\",\n      \"cutoff_at\": \"2026-11-28T20:00:00+05:30\",\n      \"active\": true,\n      \"version\": 1\n    },\n    {\n      \"route_id\": \"R-04\",\n      \"carrier_id\": \"jetline\",\n      \"carrier_name\": \"Jetline\",\n      \"hub_id\": \"MUM-HUB\",\n      \"warehouse_id\": \"MUM\",\n      \"destination\": \"Pune\",\n      \"price_inr\": 140,\n      \"estimated_delivery\": \"2026-11-29T16:00:00+05:30\",\n      \"cutoff_at\": \"2026-11-28T20:00:00+05:30\",\n      \"active\": true,\n      \"version\": 1\n    },\n    {\n      \"route_id\": \"R-05\",\n      \"carrier_id\": \"swift\",\n      \"carrier_name\": \"Swift\",\n      \"hub_id\": \"BLR-HUB\",\n      \"warehouse_id\": \"BLR\",\n      \"destination\": \"Hyderabad\",\n      \"price_inr\": 300,\n      \"estimated_delivery\": \"2026-11-29T19:00:00+05:30\",\n      \"cutoff_at\": \"2026-11-28T21:00:00+05:30\",\n      \"active\": true,\n      \"version\": 1\n    },\n    {\n      \"route_id\": \"R-06\",\n      \"carrier_id\": \"steady\",\n      \"carrier_name\": \"Steady\",\n      \"hub_id\": \"MUM-HUB-2\",\n      \"warehouse_id\": \"MUM\",\n      \"destination\": \"Pune\",\n      \"price_inr\": 260,\n      \"estimated_delivery\": \"2026-11-29T19:00:00+05:30\",\n      \"cutoff_at\": \"2026-11-28T21:00:00+05:30\",\n      \"active\": true,\n      \"version\": 1\n    },\n    {\n      \"route_id\": \"R-07\",\n      \"carrier_id\": \"steady\",\n      \"carrier_name\": \"Steady\",\n      \"hub_id\": \"MUM-HUB-2\",\n      \"warehouse_id\": \"MUM\",\n      \"destination\": \"Mumbai\",\n      \"price_inr\": 320,\n      \"estimated_delivery\": \"2026-11-29T19:00:00+05:30\",\n      \"cutoff_at\": \"2026-11-28T21:00:00+05:30\",\n      \"active\": true,\n      \"version\": 1\n    },\n    {\n      \"route_id\": \"R-08\",\n      \"carrier_id\": \"budget\",\n      \"carrier_name\": \"Budget\",\n      \"hub_id\": \"BLR-HUB-2\",\n      \"warehouse_id\": \"BLR\",\n      \"destination\": \"Hyderabad\",\n      \"price_inr\": 120,\n      \"estimated_delivery\": \"2026-11-29T19:00:00+05:30\",\n      \"cutoff_at\": \"2026-11-28T17:00:00+05:30\",\n      \"active\": true,\n      \"version\": 1\n    },\n    {\n      \"route_id\": \"R-09\",\n      \"carrier_id\": \"swift\",\n      \"carrier_name\": \"Swift\",\n      \"hub_id\": \"BLR-HUB\",\n      \"warehouse_id\": \"BLR\",\n      \"destination\": \"Chennai\",\n      \"price_inr\": 180,\n      \"estimated_delivery\": \"2026-11-29T18:00:00+05:30\",\n      \"cutoff_at\": \"2026-11-28T20:00:00+05:30\",\n      \"active\": true,\n      \"version\": 1\n    }\n  ]\n}"
+          }
+        ],
+        "isError": false
+      },
+      "ok": true,
+      "elapsedMs": 3.8
+    },
+    {
+      "sequence": 5,
+      "timestamp": 1795879075.299056,
+      "system": "fulfillment",
+      "operation": "carrier_alerts",
+      "tool": "get_carrier_alerts",
+      "arguments": {},
+      "intent": "Use the newly discovered carrier-alert capability before keeping the earlier recovery recommendation.",
+      "transport": "MCP stdio",
+      "schemaHash": "6f1bcd6b1b50a106ecfe5f6c3a2657048802e07484e394a768d50245d105b776",
+      "rawResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"as_of\": \"2026-11-28T18:00:00+05:30\",\n  \"alerts\": [\n    {\n      \"alert_id\": \"ALERT-MUM-01\",\n      \"carrier_id\": \"jetline\",\n      \"hub_id\": \"MUM-HUB\",\n      \"affected_route_ids\": [\n        \"R-02\",\n        \"R-04\"\n      ],\n      \"severity\": \"blocked\",\n      \"reason\": \"Fictional Jetline Mumbai hub outage; departures paused until 30 November.\",\n      \"active\": true,\n      \"version\": 1\n    }\n  ]\n}"
+          }
+        ],
+        "isError": false
+      },
+      "ok": true,
+      "elapsedMs": 12.49
+    },
+    {
+      "sequence": 6,
+      "timestamp": 1795879075.3140368,
+      "system": "fulfillment",
+      "operation": "list_inventory",
+      "tool": "list_inventory",
+      "arguments": {},
+      "intent": "Refresh shared stock after the capability update to avoid recommending from a stale snapshot.",
+      "transport": "MCP stdio",
+      "schemaHash": "6f1bcd6b1b50a106ecfe5f6c3a2657048802e07484e394a768d50245d105b776",
+      "rawResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"as_of\": \"2026-11-28T18:00:00+05:30\",\n  \"inventory\": [\n    {\n      \"warehouse_id\": \"BLR\",\n      \"sku\": \"SKU-HEADPHONES\",\n      \"available\": 1,\n      \"version\": 1\n    },\n    {\n      \"warehouse_id\": \"BLR\",\n      \"sku\": \"SKU-SPEAKER\",\n      \"available\": 1,\n      \"version\": 1\n    },\n    {\n      \"warehouse_id\": \"BLR\",\n      \"sku\": \"SKU-WATCH\",\n      \"available\": 1,\n      \"version\": 1\n    },\n    {\n      \"warehouse_id\": \"DEL\",\n      \"sku\": \"SKU-KEYBOARD\",\n      \"available\": 1,\n      \"version\": 1\n    },\n    {\n      \"warehouse_id\": \"MUM\",\n      \"sku\": \"SKU-HEADPHONES\",\n      \"available\": 1,\n      \"version\": 1\n    },\n    {\n      \"warehouse_id\": \"MUM\",\n      \"sku\": \"SKU-SPEAKER\",\n      \"available\": 1,\n      \"version\": 1\n    }\n  ]\n}"
+          }
+        ],
+        "isError": false
+      },
+      "ok": true,
+      "elapsedMs": 4.94
+    },
+    {
+      "sequence": 7,
+      "timestamp": 1795879075.3212705,
+      "system": "orders",
+      "operation": "list_orders",
+      "tool": "list_orders",
+      "arguments": {},
+      "intent": "Confirm that no order was changed by the read-only agent session before revising the plan.",
+      "transport": "MCP stdio",
+      "schemaHash": "6f1bcd6b1b50a106ecfe5f6c3a2657048802e07484e394a768d50245d105b776",
+      "rawResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"as_of\": \"2026-11-28T18:00:00+05:30\",\n  \"currency\": \"INR\",\n  \"orders\": [\n    {\n      \"order_id\": \"O-1001\",\n      \"customer_name\": \"Anika Rao\",\n      \"city\": \"Bengaluru\",\n      \"sku\": \"SKU-HEADPHONES\",\n      \"quantity\": 1,\n      \"value_inr\": 2499,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1002\",\n      \"customer_name\": \"Kabir Shah\",\n      \"city\": \"Mumbai\",\n      \"sku\": \"SKU-SPEAKER\",\n      \"quantity\": 1,\n      \"value_inr\": 3999,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1003\",\n      \"customer_name\": \"Meera Sethi\",\n      \"city\": \"Delhi\",\n      \"sku\": \"SKU-KEYBOARD\",\n      \"quantity\": 1,\n      \"value_inr\": 1799,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1004\",\n      \"customer_name\": \"Rohan Joshi\",\n      \"city\": \"Pune\",\n      \"sku\": \"SKU-HEADPHONES\",\n      \"quantity\": 1,\n      \"value_inr\": 2499,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1005\",\n      \"customer_name\": \"Isha Reddy\",\n      \"city\": \"Hyderabad\",\n      \"sku\": \"SKU-WATCH\",\n      \"quantity\": 1,\n      \"value_inr\": 4999,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1006\",\n      \"customer_name\": \"Arjun Iyer\",\n      \"city\": \"Chennai\",\n      \"sku\": \"SKU-SPEAKER\",\n      \"quantity\": 1,\n      \"value_inr\": 3999,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1007\",\n      \"customer_name\": \"Tara Malik\",\n      \"city\": \"Delhi\",\n      \"sku\": \"SKU-KEYBOARD\",\n      \"quantity\": 1,\n      \"value_inr\": 1799,\n      \"payment_status\": \"pending\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    },\n    {\n      \"order_id\": \"O-1008\",\n      \"customer_name\": \"Dev Menon\",\n      \"city\": \"Bengaluru\",\n      \"sku\": \"SKU-WATCH\",\n      \"quantity\": 1,\n      \"value_inr\": 4999,\n      \"payment_status\": \"paid\",\n      \"promised_at\": \"2026-11-29T20:00:00+05:30\",\n      \"status\": \"processing\",\n      \"version\": 1,\n      \"recovery\": null\n    }\n  ]\n}"
+          }
+        ],
+        "isError": false
+      },
+      "ok": true,
+      "elapsedMs": 6.94
+    }
+  ]
+}

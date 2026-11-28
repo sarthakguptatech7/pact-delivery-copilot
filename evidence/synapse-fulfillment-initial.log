@@ -1,0 +1,48 @@
+  i    Local codegen on Ollama (local) — qwen3-coder:30b (generate), llama3.1:8b (triage)
+
+  Build MCP Server (v2)
+  ────────────────────────
+
+  i    Mode  local — auto flow
+  [working]  Scanning codebase  0s
+  ✓  Extracted 9 endpoint(s) and 0 function(s)  0s
+  ✓   Session  sess_66e1ee57_mx0jr15k_b66c19
+  i    Language  python / fastapi
+  i    Detected  9 endpoints (fastapi)
+
+  Generating
+  ────────────────────────
+
+
+  ✓  MCP Server Ready
+  local auto-mode server — passthrough tools
+
+  Tool        pact-fulfillment
+  Language    python
+  Output      synapse_auto_server.py
+  Session     sess_66e1ee57_mx0jr15k_b66c19
+
+  Required env vars:
+    !  ENDPOINT_BASE_URL
+
+  Add to your MCP client:
+
+    {
+      "mcpServers": {
+        "pact-fulfillment": {
+          "command": "python",
+          "args": [
+            "/workspace/sites/pact-delivery-copilot/systems/fulfillment/synapse_auto_server.py"
+          ],
+          "env": {
+            "ENDPOINT_BASE_URL": "http://127.0.0.1:8012"
+          }
+        }
+      }
+    }
+
+  →  pip install mcp
+  →  python synapse_auto_server.py
+
+  ✦  Ready. Point your client at the config above.
+

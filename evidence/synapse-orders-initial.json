@@ -1,0 +1,21 @@
+{
+  "cli_package": "@2ndbrainlabs-ai/synapse-cli",
+  "cli_version": "0.1.9",
+  "official_source_commit": "26a4b1a99d3e6dd76dfbc72e17eabb9f0aaf002a",
+  "mode": "local-auto",
+  "model_calls": 0,
+  "synapse_account_required": false,
+  "note": "The supported keyless provider configuration is validated but never invoked in deterministic Auto mode.",
+  "selected_endpoints": [
+    "GET /orders",
+    "GET /orders/{order_id}",
+    "POST /orders/{order_id}/repair"
+  ],
+  "generated_sha256": "ec6b67310ecc52bc51828a8b8264fca0045250f0056643c718508c057ce65fad",
+  "source_sha256": "4e828a06ac3bb01e2d6ac53eeb4760229aa476206086f86c08aefe89b677cd25",
+  "tools": [
+    "list_orders",
+    "get_order",
+    "repair_order"
+  ]
+}
